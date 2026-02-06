@@ -4,7 +4,7 @@ import type { IControllerContract } from "./category.types";
 
 export const CategoryController: IControllerContract = {
 	getAll: async (req, res) => {
-		const take = req.body.take;
+		const take = req.query?.take ? Number(req.query.take) : undefined;
 		let takeNumber: undefined | number
 		if (take) {
 			if (Number.isNaN(Number(take))) {
